@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Search by Vehicle Number</h2>
+
+<form method="POST">
+    <input type="text" name="vehicle_number" class="form-control mb-2" placeholder="Enter Vehicle Number" required>
+    <button class="btn btn-success">Search</button>
+</form>
+
+<hr>
+
+{% if violations %}
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Location</th>
+        <th>Date</th>
+        <th>Fine</th>
+        <th>Status</th>
+    </tr>
+    {% for v in violations %}
+    <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.violation_type }}</td>
+        <td>{{ v.location }}</td>
+        <td>{{ v.date }}</td>
+        <td>₹{{ v.fine_amount }}</td>
+        <td>{{ v.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+{% endblock %}

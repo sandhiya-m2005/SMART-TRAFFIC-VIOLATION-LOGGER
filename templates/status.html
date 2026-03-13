@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🚨 Violation Details</h2>
+
+<div class="card shadow p-4">
+
+    <p><strong>Vehicle Number:</strong> {{ violation.vehicle_number }}</p>
+    <p><strong>Violation Type:</strong> {{ violation.violation_type }}</p>
+    <p><strong>Location:</strong> {{ violation.location }}</p>
+    <p><strong>Date:</strong> {{ violation.date }}</p>
+    <p><strong>Fine Amount:</strong> ₹{{ violation.fine_amount }}</p>
+
+    <p>
+        <strong>Status:</strong>
+        {% if violation.status == "Unpaid" %}
+            <span class="badge bg-danger">Unpaid</span>
+            <a href="/update/{{ violation.id }}" class="btn btn-success btn-sm ms-2">Mark as Paid</a>
+        {% else %}
+            <span class="badge bg-success">Paid ✓</span>
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h5>Scan QR Code</h5>
+
+    <img src="/static/qr_codes/{{ violation.id }}.png" width="200">
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,6 @@
+from flask import request
+
+qr_url = request.host_url + "status/" + str(violation.id)
+
+img = qrcode.make(qr_url)
+img.save(f"{qr_folder}/{violation.id}.png")

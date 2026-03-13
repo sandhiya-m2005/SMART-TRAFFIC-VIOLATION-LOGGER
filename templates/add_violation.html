@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🚔 Add Traffic Violation</h2>
+
+<div class="card shadow p-4">
+
+<form method="POST">
+
+<input type="text" name="vehicle_number" class="form-control mb-3" placeholder="Vehicle Number" required>
+
+<input type="text" name="violation_type" class="form-control mb-3" placeholder="Violation Type (Helmet / Signal Jump)" required>
+
+<input type="text" name="location" class="form-control mb-3" placeholder="Location" required>
+
+<input type="date" name="date" class="form-control mb-3" required>
+
+<input type="number" name="fine_amount" class="form-control mb-3" placeholder="Fine Amount" required>
+
+<button class="btn btn-danger">Submit Violation</button>
+
+</form>
+
+</div>
+
+{% endblock %}
